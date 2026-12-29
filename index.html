@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOVE</title>
+<meta name="description" content="MOVE records your steps, walks, runs and rides, and helps you keep a weekly routine that fits your life. Coming soon to Android and iPhone.">
+<meta name="theme-color" content="#0e1a2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -30 120 120'%3E%3Cpath fill='%238df33c' d='M0 60 32 13 44 26 66 0 100 60H76L64 30 45 52 33 37 18 60Z'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: Barlow; src: url(fonts/Barlow-Regular.ttf); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Barlow; src: url(fonts/Barlow-SemiBold.ttf); font-weight: 600; font-display: swap; }
+  @font-face { font-family: Barlow; src: url(fonts/Barlow-Bold.ttf); font-weight: 700; font-display: swap; }
+  @font-face { font-family: Barlow; src: url(fonts/Barlow-BoldItalic.ttf); font-weight: 700; font-style: italic; font-display: swap; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: #090d13; color: #f5f7fa; font: 18px/1.5 Barlow, system-ui, sans-serif; color-scheme: dark; }
+  h1, h2, h3, p { margin: 0; }
+  img { display: block; width: 100%; height: auto; }
+  a { color: inherit; text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid #f5f7fa; outline-offset: 4px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .muted { color: #a9b3c0; }
+
+  header { position: relative; overflow: hidden; background: linear-gradient(#0e1a2e, #2c3b57 38%, #b9785a 66%, #efb071 76%); }
+  .scene { position: absolute; inset: auto 0 0; width: 100%; height: 100%; }
+  header .wrap { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; height: min(780px, 100svh); min-height: 640px; }
+  .copy { padding-top: 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: italic 700 28px/1 Barlow, system-ui, sans-serif; }
+  .brand svg { width: 46px; }
+  h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -.02em; margin-top: clamp(48px, 11vh, 110px); }
+  .lead { font-size: 21px; max-width: 26em; margin: 20px 0 32px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+  .store { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 24px 8px 20px; border-radius: 30px; background: #8df33c; color: #0b1405; font-weight: 700; font-size: 19px; line-height: 1.15; text-align: left; text-decoration: none; }
+  .store small { display: block; font-weight: 600; font-size: 14px; }
+  .store svg { width: 26px; height: 26px; flex: none; }
+  .store[aria-disabled] { cursor: default; }
+  .phone { width: min(340px, 100%); margin: 88px auto 0; padding: 9px; border-radius: 46px; background: #05070a; box-shadow: 0 0 0 1.5px #55617a, 0 30px 60px #0009; align-self: start; }
+  .phone img { border-radius: 37px; }
+
+  .part { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 96px); align-items: center; padding-block: clamp(36px, 4.5vw, 60px); }
+  .part:nth-child(even) .shot { order: -1; }
+  .shot { width: min(400px, 100%); margin-inline: auto; border-radius: 28px; overflow: hidden; border: 1px solid #2b3440; }
+  h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.01em; margin-bottom: 16px; }
+  .part p + p { margin-top: 14px; }
+
+  .privacy { background: #8df33c; color: #0b1405; }
+  .privacy .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px 72px; padding-block: clamp(56px, 7vw, 88px); }
+  .privacy p + p { margin-top: 14px; }
+  .privacy a { font-weight: 700; }
+  .privacy a:focus-visible { outline-color: #0b1405; }
+
+  .get { text-align: center; padding-block: clamp(56px, 8vw, 104px); }
+  .get .stores { justify-content: center; margin-top: 28px; }
+  footer { border-top: 1px solid #2b3440; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-block: 20px 36px; font-size: 16px; }
+  footer a { padding-block: 10px; }
+  footer span { padding-block: 10px; margin-right: auto; }
+
+  @media (max-width: 760px) {
+    header .wrap { grid-template-columns: 1fr; gap: 40px; height: auto; min-height: 0; }
+    .phone { width: min(300px, 82%); margin: 0 auto; height: 380px; border-radius: 40px 40px 0 0; padding-bottom: 0; overflow: hidden; }
+    .phone img { border-radius: 32px 32px 0 0; }
+    h1 { margin-top: 44px; }
+    .lead { font-size: 19px; margin: 16px 0 26px; }
+    .part, .privacy .wrap { grid-template-columns: 1fr; }
+    .part:nth-child(even) .shot { order: 0; }
+  }
+  @media (max-width: 420px) { .store { width: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <svg class="scene" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="sun"><stop stop-color="#ffe3a8" stop-opacity=".85"/><stop offset=".25" stop-color="#ffc27a" stop-opacity=".3"/><stop offset="1" stop-color="#ffc27a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="m1" x2="0" y2="1"><stop stop-color="#4a5670"/><stop offset="1" stop-color="#39455c"/></linearGradient>
+      <linearGradient id="m2" x2="0" y2="1"><stop stop-color="#29364b"/><stop offset="1" stop-color="#1c2737"/></linearGradient>
+      <linearGradient id="m3" x2="0" y2="1"><stop stop-color="#13202a"/><stop offset="1" stop-color="#090d13"/></linearGradient>
+    </defs>
+    <circle cx="760" cy="400" r="420" fill="url(#sun)"/>
+      <path fill="url(#m1)" d="M0 700L0 436L6 429L12 424L19 421L25 418L31 415L38 414L44 411L50 411L56 412L62 409L69 412L75 411L81 412L88 414L94 411L100 412L106 408L112 403L119 402L125 400L131 398L138 396L144 396L150 394L156 392L162 388L169 384L175 379L181 380L188 381L194 377L200 375L206 375L212 373L219 375L225 377L231 375L238 376L244 382L250 384L256 387L262 391L269 390L275 392L281 396L288 399L294 406L300 411L306 414L312 419L319 423L325 425L331 430L338 433L344 434L350 435L356 437L362 440L369 443L375 442L381 445L388 448L394 453L400 458L406 451L412 447L419 445L425 442L431 438L438 437L444 432L450 425L456 420L462 414L469 409L475 405L481 404L488 406L494 403L500 399L506 396L512 391L519 390L525 386L531 387L538 387L544 387L550 385L556 379L562 377L569 374L575 375L581 369L588 360L594 357L600 352L606 356L612 362L619 367L625 372L631 371L638 373L644 378L650 382L656 390L662 395L669 400L675 404L681 408L688 415L694 418L700 418L706 417L712 415L719 414L725 413L731 417L738 420L744 421L750 421L756 423L762 429L769 432L775 433L781 438L788 438L794 438L800 442L806 439L812 440L819 437L825 439L831 440L838 441L844 438L850 439L856 439L862 443L869 443L875 440L881 437L888 435L894 434L900 436L906 432L912 429L919 424L925 419L931 414L938 407L944 406L950 403L956 400L962 395L969 397L975 394L981 391L988 389L994 387L1000 382L1006 382L1012 385L1019 388L1025 387L1031 385L1038 387L1044 386L1050 387L1056 386L1062 388L1069 388L1075 392L1081 392L1088 395L1094 397L1100 400L1106 406L1112 408L1119 412L1125 417L1131 423L1138 426L1144 432L1150 437L1156 434L1162 433L1169 435L1175 437L1181 441L1188 444L1194 445L1200 450L1206 446L1212 443L1219 440L1225 436L1231 434L1238 429L1244 426L1250 426L1256 425L1262 423L1269 418L1275 415L1281 417L1288 418L1294 418L1300 417L1306 409L1312 402L1319 398L1325 396L1331 395L1338 391L1344 387L1350 386L1356 379L1362 375L1369 369L1375 366L1381 365L1388 367L1394 366L1400 360L1406 362L1412 365L1419 366L1425 370L1431 375L1438 376L1444 381L1450 384L1456 390L1462 394L1469 395L1475 396L1481 396L1488 396L1494 397L1500 398L1506 397L1512 399L1519 403L1525 402L1531 409L1538 413L1544 416L1550 417L1556 415L1562 411L1569 411L1575 407L1581 406L1588 409L1594 408L1600 411V700H0Z"/>
+      <path fill="url(#m2)" d="M0 700L0 503L6 503L12 501L19 502L25 504L31 503L38 500L44 494L50 491L56 489L62 487L69 482L75 476L81 473L88 468L94 463L100 459L106 459L112 456L119 460L125 461L131 460L138 459L144 459L150 462L156 461L162 461L169 458L175 454L181 453L188 456L194 457L200 455L206 463L212 466L219 469L225 471L231 477L238 483L244 487L250 487L256 488L262 487L269 489L275 491L281 493L288 497L294 499L300 498L306 500L312 500L319 500L325 504L331 503L338 507L344 508L350 510L356 513L362 518L369 519L375 521L381 526L388 527L394 535L400 538L406 537L412 533L419 526L425 522L431 517L438 513L444 507L450 506L456 508L462 505L469 501L475 499L481 495L488 492L494 487L500 485L506 483L512 480L519 473L525 470L531 473L538 472L544 471L550 471L556 461L562 454L569 447L575 444L581 439L588 436L594 433L600 432L606 432L612 434L619 431L625 431L631 433L638 433L644 436L650 440L656 443L662 449L669 450L675 454L681 459L688 464L694 468L700 473L706 473L712 475L719 478L725 482L731 482L738 483L744 485L750 486L756 492L762 500L769 504L775 508L781 512L788 511L794 516L800 522L806 521L812 523L819 520L825 520L831 518L838 517L844 515L850 511L856 510L862 511L869 513L875 516L881 515L888 513L894 509L900 508L906 506L912 501L919 495L925 491L931 492L938 490L944 486L950 482L956 482L962 481L969 479L975 474L981 470L988 467L994 465L1000 462L1006 465L1012 468L1019 468L1025 470L1031 475L1038 478L1044 485L1050 488L1056 491L1062 492L1069 492L1075 494L1081 496L1088 495L1094 497L1100 496L1106 494L1112 496L1119 499L1125 504L1131 510L1138 515L1144 519L1150 526L1156 525L1162 524L1169 522L1175 523L1181 524L1188 523L1194 527L1200 530L1206 528L1212 530L1219 525L1225 524L1231 519L1238 517L1244 511L1250 504L1256 500L1262 496L1269 497L1275 495L1281 492L1288 485L1294 482L1300 479L1306 476L1312 476L1319 471L1325 469L1331 470L1338 472L1344 470L1350 471L1356 467L1362 462L1369 460L1375 456L1381 450L1388 444L1394 443L1400 440L1406 442L1412 442L1419 441L1425 440L1431 441L1438 443L1444 448L1450 454L1456 453L1462 451L1469 451L1475 454L1481 450L1488 451L1494 451L1500 451L1506 458L1512 461L1519 468L1525 470L1531 472L1538 477L1544 479L1550 477L1556 479L1562 483L1569 482L1575 482L1581 483L1588 482L1594 485L1600 490V700H0Z"/>
+      <path fill="url(#m3)" d="M0 700L0 608L6 608L12 607L19 606L25 604L31 602L38 599L44 598L50 599L56 600L62 599L69 595L75 593L81 588L88 584L94 583L100 580L106 581L112 579L119 580L125 582L131 584L138 584L144 583L150 582L156 580L162 581L169 579L175 576L181 576L188 574L194 577L200 577L206 577L212 577L219 580L225 581L231 583L238 582L244 583L250 586L256 588L262 591L269 594L275 598L281 602L288 605L294 611L300 615L306 615L312 618L319 620L325 619L331 624L338 627L344 627L350 629L356 631L362 630L369 632L375 633L381 632L388 633L394 636L400 638L406 634L412 629L419 627L425 625L431 623L438 621L444 618L450 616L456 615L462 615L469 611L475 608L481 605L488 605L494 603L500 599L506 597L512 594L519 590L525 589L531 587L538 586L544 583L550 581L556 580L562 577L569 574L575 568L581 568L588 566L594 562L600 560L606 563L612 566L619 570L625 572L631 574L638 576L644 575L650 575L656 579L662 581L669 583L675 582L681 587L688 593L694 595L700 599L706 602L712 606L719 606L725 608L731 609L738 609L744 611L750 614L756 616L762 617L769 619L775 624L781 627L788 627L794 626L800 626L806 627L812 627L819 626L825 629L831 625L838 624L844 625L850 623L856 624L862 622L869 620L875 617L881 614L888 613L894 610L900 607L906 605L912 605L919 607L925 606L931 604L938 600L944 598L950 596L956 594L962 593L969 591L975 590L981 589L988 585L994 583L1000 582L1006 584L1012 584L1019 584L1025 586L1031 588L1038 588L1044 589L1050 588L1056 586L1062 587L1069 588L1075 588L1081 588L1088 588L1094 588L1100 591L1106 593L1112 597L1119 597L1125 598L1131 602L1138 603L1144 604L1150 606L1156 608L1162 611L1169 613L1175 614L1181 617L1188 621L1194 626L1200 632L1206 630L1212 630L1219 628L1225 625L1231 625L1238 622L1244 622L1250 621L1256 620L1262 621L1269 619L1275 619L1281 617L1288 617L1294 615L1300 613L1306 609L1312 607L1319 605L1325 600L1331 599L1338 595L1344 594L1350 595L1356 592L1362 586L1369 582L1375 579L1381 576L1388 573L1394 571L1400 566L1406 566L1412 568L1419 565L1425 565L1431 569L1438 571L1444 574L1450 575L1456 576L1462 577L1469 580L1475 580L1481 580L1488 584L1494 588L1500 590L1506 589L1512 588L1519 591L1525 592L1531 597L1538 599L1544 600L1550 604L1556 603L1562 604L1569 606L1575 610L1581 608L1588 607L1594 607L1600 610V700H0Z"/>
+  </svg>
+  <div class="wrap">
+    <div class="copy">
+      <div class="brand"><svg viewBox="0 0 100 60" aria-hidden="true"><path fill="#8df33c" d="M0 60 32 13 44 26 66 0 100 60H76L64 30 45 52 33 37 18 60Z"/></svg>MOVE.</div>
+      <h1>Move better.<br>Every day.</h1>
+      <p class="lead">Record your steps, walks, runs and rides, and keep a weekly routine that fits the time you have.</p>
+      <!-- No store listing yet. When there is one, add its href and remove role and aria-disabled. -->
+      <div class="stores">
+        <a class="store" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17c0 .8.9 1.3 1.6.8l13-8.500c.6-.4.6-1.200 0-1.600l-13-8.500C5.900 2.200 5 2.700 5 3.500Z"/></svg><span><small>Coming soon to</small>Google Play</span></a>
+        <a class="store" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.500h2"/></svg><span><small>Coming soon to</small>the App Store</span></a>
+      </div>
+    </div>
+    <div class="phone"><img src="images/home.webp" width="780" height="1688" alt="MOVE’s home screen: 7,842 of 10,000 steps, today’s distance, active time and calories, and the week as bars."></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="part">
+      <div>
+        <h2>A routine you choose</h2>
+        <p>Tell MOVE which days work and how long you have, from ten minutes. It suggests a week, and nothing is set until you approve it.</p>
+        <p class="muted">Turn on reminders and it nudges you only on the days you planned.</p>
+      </div>
+      <div class="shot"><img loading="lazy" src="images/plan.webp" width="780" height="1060" alt="A weekly routine with a walk on Monday, a run on Wednesday and a ride on Saturday."></div>
+    </section>
+    <section class="part">
+      <div>
+        <h2>A coach for busy weeks</h2>
+        <p>Say that work is busy or that you’re tired, and the AI coach suggests a week that fits. You apply it, edit it or say no.</p>
+        <p class="muted">The coach is off until you turn it on. AI can be wrong, and it doesn’t give medical advice.</p>
+      </div>
+      <div class="shot"><img loading="lazy" src="images/coach.webp" width="780" height="1060" alt="Example conversation: after “Work is busy”, the coach suggests shorter sessions on Monday and Wednesday."></div>
+    </section>
+    <section class="part">
+      <div>
+        <h2>See how far you’ve come</h2>
+        <p>Follow your distance, steps and active time by week, month or year, and keep the routes you like.</p>
+        <p class="muted">Recording works without a connection.</p>
+      </div>
+      <div class="shot"><img loading="lazy" src="images/progress.webp" width="780" height="1060" alt="The progress screen: 9.80 km this week, 25,302 steps, 56 active minutes and personal records."></div>
+    </section>
+  </div>
+
+  <section class="privacy">
+    <div class="wrap">
+      <h2>Your activity is yours</h2>
+      <div>
+        <p>Other people on MOVE can’t see your activities or routes. Your data is never sold and never used for ads.</p>
+        <p>MOVE uses your location only while you record. You can delete your account, and everything in it, whenever you want.</p>
+        <p><a href="privacy/">Read the privacy policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap get">
+    <h2>Coming soon to your phone</h2>
+      <!-- No store listing yet. When there is one, add its href and remove role and aria-disabled. -->
+      <div class="stores">
+        <a class="store" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.5v17c0 .8.9 1.3 1.6.8l13-8.500c.6-.4.6-1.200 0-1.600l-13-8.500C5.900 2.200 5 2.700 5 3.500Z"/></svg><span><small>Coming soon to</small>Google Play</span></a>
+        <a class="store" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.500h2"/></svg><span><small>Coming soon to</small>the App Store</span></a>
+      </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="muted">Made by Innoteam Solutions</span>
+    <a href="privacy/">Privacy policy</a>
+    <a href="delete-account/">Delete your account</a>
+    <a href="mailto:contact@innoteam.tn">Contact</a>
+  </div>
+</footer>
+</body>
+</html>
